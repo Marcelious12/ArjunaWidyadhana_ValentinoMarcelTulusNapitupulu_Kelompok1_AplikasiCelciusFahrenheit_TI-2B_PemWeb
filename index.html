@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ThermoLab — Konversi Suhu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="wrap">
+
+    <!-- JUDUL -->
+    <div class="title-block">
+      <div class="app-title">
+        <span class="hot">VJ</span><span class="cold">THERMO</span>
+      </div>
+      <div class="subtitle">Konversi Suhu &middot; Celsius &harr; Fahrenheit</div>
+      <span class="title-line"></span>
+    </div>
+
+    <!-- TERMOMETER VISUAL -->
+    <div class="thermo-container">
+      <div class="thermo">
+        <div class="thermo-num hot" id="c-thermo-val">25.0</div>
+        <div class="thermo-tube">
+          <div class="thermo-fill-c" id="fill-c" style="height: 40%;"></div>
+        </div>
+        <div class="thermo-bulb-c"></div>
+        <div class="thermo-label">Celsius</div>
+      </div>
+
+      <div class="vs-badge">VS</div>
+
+      <div class="thermo">
+        <div class="thermo-num cold" id="f-thermo-val">77.0</div>
+        <div class="thermo-tube">
+          <div class="thermo-fill-f" id="fill-f" style="height: 45%;"></div>
+        </div>
+        <div class="thermo-bulb-f"></div>
+        <div class="thermo-label">Fahrenheit</div>
+      </div>
+    </div>
+
+    <!-- INPUT CARDS -->
+    <div class="card-row">
+      <div class="input-card celsius">
+        <div class="card-header">
+          <div class="card-unit hot">Celsius</div>
+          <div class="card-sym">°C</div>
+        </div>
+        <input class="num-input" type="number" id="input-c" placeholder="25" value="25" step="0.1" />
+        <div class="card-hint">ketik nilai celcius</div>
+      </div>
+
+      <div class="input-card fahrenheit">
+        <div class="card-header">
+          <div class="card-unit cold">Fahrenheit</div>
+          <div class="card-sym">°F</div>
+        </div>
+        <input class="num-input" type="number" id="input-f" placeholder="77" value="77" step="0.1" />
+        <div class="card-hint">ketik nilai fahrenheit</div>
+      </div>
+    </div>
+
+    <!-- RESULT CARDS -->
+    <div class="result-strip">
+      <div class="result-card hot-card" id="res-c-card">
+        <div class="res-label">Hasil Celsius</div>
+        <div class="res-value hot" id="res-c">25.0 °C</div>
+      </div>
+      <div class="result-card cold-card" id="res-f-card">
+        <div class="res-label">Hasil Fahrenheit</div>
+        <div class="res-value cold" id="res-f">77.0 °F</div>
+      </div>
+    </div>
+
+    <!-- SLIDER CELSIUS -->
+    <div class="slider-section">
+      <div class="slider-head">
+        <div class="slider-title">Geser &mdash; Celsius</div>
+        <div class="slider-val" id="sl-c-val">25 °C</div>
+      </div>
+      <input type="range" id="slider-c" min="-50" max="150" value="25" step="1" />
+    </div>
+
+    <!-- SLIDER FAHRENHEIT -->
+    <div class="slider-section">
+      <div class="slider-head">
+        <div class="slider-title">Geser &mdash; Fahrenheit</div>
+        <div class="slider-val" id="sl-f-val">77 °F</div>
+      </div>
+      <input type="range" id="slider-f" min="-58" max="302" value="77" step="1" />
+    </div>
+
+    <!-- SCALE BAR -->
+    <div class="scale-bar">
+      <div class="scale-title">Posisi Suhu pada Skala</div>
+      <div class="temp-bar">
+        <div class="bar-needle" id="needle" style="left: 37.5%;"></div>
+      </div>
+      <div class="bar-marks">
+        <span>-50°C</span>
+        <span>0°C</span>
+        <span>37°C</span>
+        <span>100°C</span>
+        <span>150°C</span>
+      </div>
+    </div>
+
+    <!-- REFERENSI CEPAT -->
+    <div class="ref-table">
+      <div class="ref-title">Referensi Cepat — Klik untuk isi otomatis</div>
+      <div class="ref-grid" id="refs"></div>
+    </div>
+
+    <!-- FORMULA -->
+    <div class="formula-strip">
+      <div class="formula-card">
+        <div class="formula-label">Rumus C &rarr; F</div>
+        <div class="formula-text">
+          °F = (<span class="hot">°C</span> &times; 9/5) + 32
+        </div>
+      </div>
+      <div class="formula-card">
+        <div class="formula-label">Rumus F &rarr; C</div>
+        <div class="formula-text">
+          °C = (<span class="cold">°F</span> &minus; 32) &times; 5/9
+        </div>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="notice">ThermoLab &mdash; HTML &middot; CSS &middot; JavaScript</div>
+
+  </div><!-- .wrap -->
+
+  <script>
+    /* ─── DATA REFERENSI ─── */
+    const refs = [
+      { icon: '🧊', name: 'Es Beku',       c: -10 },
+      { icon: '❄️', name: 'Titik Beku',    c:   0 },
+      { icon: '🌤', name: 'Sejuk',          c:  16 },
+      { icon: '🌡', name: 'Normal Tubuh',   c:  37 },
+      { icon: '☀️', name: 'Panas Terik',   c:  40 },
+      { icon: '🔥', name: 'Air Mendidih',   c: 100 },
+      { icon: '🌊', name: 'Nyaman',         c:  22 },
+      { icon: '🏜️', name: 'Gurun Panas',   c:  55 },
+      { icon: '🥶', name: 'Super Dingin',   c: -30 }
+    ];
+
+    /* ─── RENDER REFERENSI ─── */
+    const refsEl = document.getElementById('refs');
+    refs.forEach(function(r) {
+      var cel = r.c;
+      var fah = Number((cel * 9 / 5 + 32).toFixed(1));
+      var d = document.createElement('div');
+      d.className = 'ref-item';
+      d.innerHTML =
+        '<div class="ref-icon">' + r.icon + '</div>' +
+        '<div class="ref-name">'  + r.name + '</div>' +
+        '<div class="ref-temp hot">'  + cel + '°C</div>' +
+        '<div class="ref-temp cold">' + fah + '°F</div>';
+      d.addEventListener('click', function() { setFromC(cel); });
+      refsEl.appendChild(d);
+    });
+
+    /* ─── ELEMEN DOM ─── */
+    var iC       = document.getElementById('input-c');
+    var iF       = document.getElementById('input-f');
+    var slC      = document.getElementById('slider-c');
+    var slF      = document.getElementById('slider-f');
+    var resC     = document.getElementById('res-c');
+    var resF     = document.getElementById('res-f');
+    var resCCard = document.getElementById('res-c-card');
+    var resFCard = document.getElementById('res-f-card');
+    var slCVal   = document.getElementById('sl-c-val');
+    var slFVal   = document.getElementById('sl-f-val');
+    var fillC    = document.getElementById('fill-c');
+    var fillF    = document.getElementById('fill-f');
+    var tC       = document.getElementById('c-thermo-val');
+    var tF       = document.getElementById('f-thermo-val');
+    var needle   = document.getElementById('needle');
+
+    /* ─── FUNGSI KONVERSI ─── */
+    function cToF(c) { return +(c * 9 / 5 + 32).toFixed(2); }
+    function fToC(f) { return +((f - 32) * 5 / 9).toFixed(2); }
+
+    /* ─── FUNGSI PEMBANTU ─── */
+    function clamp(v, mn, mx) { return Math.max(mn, Math.min(mx, v)); }
+    function thermoPct(c)  { return clamp((c + 50) / 200 * 100, 3, 97); }
+    function thermoFPct(f) { return clamp((f + 58) / 360 * 100, 3, 97); }
+    function needlePct(c)  { return clamp((c + 50) / 200 * 100, 1, 99); }
+
+    function animate(el) {
+      el.classList.remove('active');
+      void el.offsetWidth; /* reflow trick */
+      el.classList.add('active');
+    }
+
+    /* ─── SET DARI CELSIUS ─── */
+    function setFromC(c) {
+      var f = cToF(c);
+      iC.value = c;
+      iF.value = f;
+      resC.textContent = c.toFixed(1) + ' °C';
+      resF.textContent = f.toFixed(1) + ' °F';
+      slC.value  = clamp(c, -50, 150);
+      slF.value  = clamp(f, -58, 302);
+      slCVal.textContent = c.toFixed(1) + ' °C';
+      slFVal.textContent = f.toFixed(1) + ' °F';
+      tC.textContent = c.toFixed(1);
+      tF.textContent = f.toFixed(1);
+      fillC.style.height = thermoPct(c)  + '%';
+      fillF.style.height = thermoFPct(f) + '%';
+      needle.style.left  = needlePct(c)  + '%';
+      animate(resCCard);
+      animate(resFCard);
+    }
+
+    /* ─── SET DARI FAHRENHEIT ─── */
+    function setFromF(f) {
+      var c = fToC(f);
+      iF.value = f;
+      iC.value = c;
+      resC.textContent = c.toFixed(1) + ' °C';
+      resF.textContent = f.toFixed(1) + ' °F';
+      slC.value  = clamp(c, -50, 150);
+      slF.value  = clamp(f, -58, 302);
+      slCVal.textContent = c.toFixed(1) + ' °C';
+      slFVal.textContent = f.toFixed(1) + ' °F';
+      tC.textContent = c.toFixed(1);
+      tF.textContent = f.toFixed(1);
+      fillC.style.height = thermoPct(c)  + '%';
+      fillF.style.height = thermoFPct(f) + '%';
+      needle.style.left  = needlePct(c)  + '%';
+      animate(resCCard);
+      animate(resFCard);
+    }
+
+    /* ─── EVENT LISTENERS ─── */
+    iC.addEventListener('input',  function() { if (iC.value !== '') setFromC(parseFloat(iC.value) || 0); });
+    iF.addEventListener('input',  function() { if (iF.value !== '') setFromF(parseFloat(iF.value) || 0); });
+    slC.addEventListener('input', function() { setFromC(parseFloat(slC.value)); });
+    slF.addEventListener('input', function() { setFromF(parseFloat(slF.value)); });
+
+    /* ─── INISIALISASI ─── */
+    setFromC(25);
+  </script>
+
+</body>
+</html>
